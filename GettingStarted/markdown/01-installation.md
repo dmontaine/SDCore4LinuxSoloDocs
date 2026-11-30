@@ -121,15 +121,17 @@ Choose 1, 2 or 3 (Enter for 1):
 ```
 
 On a computer that already has an ssh server, the installer says so and keeps
-it — **an ssh server that is already installed is never removed**, so "no ssh
-server" is not offered:
+it — **an ssh server that is already installed is never removed**. Solo's own
+ssh listener (port 4251) is separate from that server, so the first choice is
+"no ssh access": it turns Solo's listener off and leaves the server as it is:
 
 ```
 The ssh server is already installed; it is kept.
 ssh access to this computer (TCP port 4251):
-  1) local ssh access only
-  2) local and remote ssh access
-Choose 1 or 2 (Enter for 1):
+  1) no ssh access
+  2) local ssh access only
+  3) local and remote ssh access
+Choose 1, 2 or 3 (Enter for 1):
 ```
 
 Then the API:
@@ -142,14 +144,14 @@ SD API access (TCP port 4249):
 Choose 1, 2 or 3 (Enter for 1):
 ```
 
-**Enter takes the tightest choice offered**: no ssh server (or local ssh access
-only, when a server is already installed) and no API. Any other answer than a
+**Enter takes the tightest choice offered**: no ssh server (or no ssh access,
+when a server is already installed) and no API. Any other answer than a
 listed number is asked again. With no terminal and no `--ssh` or `--api`, the
 install takes the same tightest choices.
 
 | | |
 |---|---|
-| **ssh 1, no ssh server** | Solo's ssh is **off** and the ssh server package is not installed. `--ssh off` gives the same |
+| **ssh 1, no ssh server / no ssh access** | Solo's ssh is **off**. No ssh server package is installed, and a server that was already there is left as it is. `--ssh off` gives the same |
 | **ssh local only** | on for **this computer only**, on Solo's own port 4251 (fixed); the ssh server package is installed with `sudo` if the computer does not have it. `--ssh local` gives the same |
 | **ssh local and remote** | as local only, and reachable from other computers on port 4251. `--ssh open` gives the same |
 | **API 1, no API** | the API is **off**, with no listener at all. `--api off` gives the same |
@@ -224,7 +226,10 @@ account whose `os` switch is off, and a graphical reader can open other files yo
 may read and follow links. Allow only a reader you trust. See
 [Operating system access](06b-operating-system-access.html).
 
-The last question is **Continue?** Answering no changes nothing.
+The last question, below a summary of your answers, is **Continue? [y/N]**.
+Only **y** or **yes** installs; Enter, **n** or **no** changes nothing. An
+upgrade asks the same way. Every question asks again when the answer is not
+one it offers.
 
 ## What lands where
 

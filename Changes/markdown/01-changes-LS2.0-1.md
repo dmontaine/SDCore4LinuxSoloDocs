@@ -19,7 +19,7 @@ the short form. LS2.0-1 is released together with SD Core for Linux LC2.0-1 and 
 
 | Name | Change | What |
 |---|---|---|
-| A fresh install | Changed | with the defaults taken, has **ssh off and no ssh server package** (this computer only when an ssh server was already installed) and **no API**; each is one of three choices in the installer |
+| A fresh install | Changed | with the defaults taken, has **ssh off and no ssh server package** (an ssh server already installed is kept, with Solo's own listener off) and **no API**; each is one of three choices in the installer |
 | The administrator pages' confirm box | Changed | asked you to type a name, a word or a number after Run before a delete, a restore, a logout or opening a door; now **Run in the box is the one step**. Cancel is still the default, so Enter alone never runs anything |
 
 ## Sections
@@ -31,8 +31,9 @@ ADMIN, TCL, TOOLS, REMOVED.
 | Name | Change | What |
 |---|---|---|
 | `installsdsolo.sh` API question | Changed | a menu of three choices: no API, local API access only, local and remote API access; no API is the default |
+| `installsdsolo.sh` confirmation | Changed | the install's and the upgrade's "Continue?" default to no ([y/N]): Enter cancels and changes nothing |
 | `installsdsolo.sh` ssh key | Changed | the installer no longer asks for or takes an ssh public key; `--ssh-key` and a control file's `ssh-public-key-file` naming a key are refused with the command that adds a key afterwards |
-| `installsdsolo.sh` ssh question | Changed | a menu of three choices, asked before the API: no ssh server, local ssh access only, local and remote ssh access; when an ssh server is already installed only the last two are offered and it is never removed; the tightest is the default |
+| `installsdsolo.sh` ssh question | Changed | a menu of three choices, asked before the API: no ssh server, local ssh access only, local and remote ssh access; when an ssh server is already installed it is kept and the first choice is no ssh access (Solo's own listener off); the tightest is the default |
 
 ## TCL
 
