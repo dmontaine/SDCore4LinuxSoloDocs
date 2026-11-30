@@ -9,7 +9,7 @@ client library as with any SD Core — see [Client distribution](10-client-distr
 
 | | |
 |---|---|
-| **Any computer** | only if you chose `local` or `open` when installing (`--api`, or `api=` in the control file). Off by default |
+| **Any computer** | only if you chose local API access only (`local`) or local and remote API access (`open`) when installing: in the installer's API menu, with `--api`, or with `api=` in the control file. Off by default: Enter in the menu is no API |
 
 **Off means there is no listener at all**: the installer writes no socket unit,
 and SD opens no port. **A computer that an SD Core for Linux server manages (one

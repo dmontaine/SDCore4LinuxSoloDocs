@@ -110,17 +110,62 @@ passwords](05-account-types.html).
 ### 2. The API and ssh
 
 **These are your choice with or without a global password.** The installer asks
-SD Core's two questions, each answered no unless you type `y`:
+SD Core's two menus, ssh first, then the API. On a computer with no ssh server:
 
 ```
-Allow API access from other computers? opens TCP port 4249 (y/N)
-Allow ssh access from other computers? opens TCP port 4251 (y/N)
+ssh access to this computer (TCP port 4251):
+  1) no ssh server
+  2) local ssh access only
+  3) local and remote ssh access
+Choose 1, 2 or 3 (Enter for 1):
 ```
+
+On a computer that already has an ssh server, the installer says so and keeps
+it — **an ssh server that is already installed is never removed**, so "no ssh
+server" is not offered:
+
+```
+The ssh server is already installed; it is kept.
+ssh access to this computer (TCP port 4251):
+  1) local ssh access only
+  2) local and remote ssh access
+Choose 1 or 2 (Enter for 1):
+```
+
+Then the API:
+
+```
+SD API access (TCP port 4249):
+  1) no API
+  2) local API access only
+  3) local and remote API access
+Choose 1, 2 or 3 (Enter for 1):
+```
+
+**Enter takes the tightest choice offered**: no ssh server (or local ssh access
+only, when a server is already installed) and no API. Any other answer than a
+listed number is asked again. With no terminal and no `--ssh` or `--api`, the
+install takes the same tightest choices.
 
 | | |
 |---|---|
-| **API** | **no** (the default): the API is **off**, with no listener at all. **y**: it listens for other computers on port 4249 (fixed). `--api off`, `--api local` (this computer only) or `--api open` on the command line answers it without asking; afterwards `remote.api` changes it |
-| **ssh straight into sd-solo** | **no** (the default): on for **this computer only**, and the ssh server package is installed with `sudo` if the computer does not have it. **y**: reachable from other computers, on Solo's own port 4251 (fixed). `--ssh off` turns it off and declines the package, and with no ssh server program and `--skip-packages` it is off and not asked; afterwards `remote.ssh` changes it. You sign in with your Linux account name and password, and SD then asks the account password; a key is an optional extra that the installer does not ask for or take: after the install, add one with `bash ~/SDCoreSolo/tools/solo-ssh.sh key-add ~/SDCoreSolo <public key file>`. `--ssh-key` is refused. See [ssh access](08-ssh-access.html) |
+| **ssh 1, no ssh server** | Solo's ssh is **off** and the ssh server package is not installed. `--ssh off` gives the same |
+| **ssh local only** | on for **this computer only**, on Solo's own port 4251 (fixed); the ssh server package is installed with `sudo` if the computer does not have it. `--ssh local` gives the same |
+| **ssh local and remote** | as local only, and reachable from other computers on port 4251. `--ssh open` gives the same |
+| **API 1, no API** | the API is **off**, with no listener at all. `--api off` gives the same |
+| **API local only** | it listens on `127.0.0.1:4249`, this computer only. `--api local` gives the same |
+| **API local and remote** | it listens for other computers on port 4249 (fixed). `--api open` gives the same |
+
+`--ssh`, `--api`, or `ssh=` and `api=` in the control file, answer a menu without
+asking; afterwards `remote.ssh` and `remote.api` change either. With no ssh server
+program and `--skip-packages`, ssh is off and not asked. Over ssh you sign in with
+your Linux account name and password, and SD then asks the account password; a key
+is an optional extra that the installer does not ask for or take: after the install,
+add one with `bash ~/SDCoreSolo/tools/solo-ssh.sh key-add ~/SDCoreSolo <public key file>`.
+`--ssh-key` is refused. See [ssh access](08-ssh-access.html).
+
+| | |
+|---|---|
 | **Linger** | `loginctl enable-linger`, so SD keeps running, and reachable over the API and ssh, when nobody is signed in at the computer. **On by default**, for an unattended install too; on a terminal the installer asks, with yes as the answer Enter gives. `--no-linger`, or `enable-linger=no` in the control file, leaves it off, and then SD stops when your last session ends. Linger keeps SD and the ports you opened running while you are signed out; it is a persistent setting of your account, which `loginctl disable-linger` turns off later |
 
 **A computer that an SD Core server manages needs both `open`**: the server has to

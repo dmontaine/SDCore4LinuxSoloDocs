@@ -36,7 +36,7 @@ port 4251.
 
 | | |
 |---|---|
-| **At install** | **on, `local` (this computer only), unless you say otherwise, and the ssh server is installed for you if the computer does not have it.** `--ssh off` declines both, `--ssh local` or `--ssh open` (reachable from the network) answers it, and the question the installer asks says plainly when answering would install the package. A managed computer is always `open`. The API is different: it is off unless you ask for it |
+| **At install** | **your choice from a menu, and Enter takes the tightest: off when the computer has no ssh server, `local` (this computer only) when it has one.** Choosing local or local and remote on a computer with no ssh server installs the ssh server package for you. `--ssh off`, `--ssh local` or `--ssh open` (reachable from the network) answers it without asking. A managed computer is not opened for you: the installer warns when ssh or the API is not `open` there. The API is asked the same way and is off unless you choose it. See [Installation](01-installation.html) |
 | **Later** | `remote.ssh local` (or `open`, or `off`) inside SD, after `admin` (below); or, from a shell, `bash ~/SDCoreSolo/tools/solo-service.sh ssh ~/SDCoreSolo local` (or `open`, or `off`) |
 | **After an upgrade** | ssh is on, `local`, only if you used ssh before (an upgrade keeps what you had); everything it keeps is below |
 
