@@ -67,7 +67,7 @@ pdf* (each program and whether it still passes the test) and *Found on this mach
 known readers that are installed, whether each is allowed and whether it could be). Like
 the menu management page it **writes nothing itself**: Enter on a reader shows the command
 (`set.viewer add pdf evince`) with its effect in a box answered Run or Cancel (Cancel is
-what Enter chooses), allowing one **asks for its name to be typed**, and the line under
+what Enter chooses; Run is the one step, with no name typed), and the line under
 the page is the verb's own answer. A program on the list under a path outside the three
 directories is shown and removed at the prompt, because the commands the page may run
 carry no slash. F1, `?` or a click on a `[?]` explains each box.

@@ -183,7 +183,7 @@ The row under the cursor is explained in plain words: what ON lets you do, what 
 still do with it off, whether it reaches beyond SD, as it is delivered, when a change
 reaches you, and the command (`set.os.access`, `set.net.access`, `set.ai gate`,
 `set.xfer.access` or `set.jobs.access`) that gives the gate or withdraws it (every gate
-reaches beyond SD, so turning one on asks you to type its name first). Up and Down, PgUp,
+reaches beyond SD, and the box that turns one on says so; Run in it is the one step). Up and Down, PgUp,
 PgDn, Home and End move; **F5** asks the system again; **F1**, `?` or a click on the `[?]`
 explains the page; **Ctrl-Q** leaves.
 

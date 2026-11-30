@@ -184,7 +184,7 @@ out.append('')
 out.append('**The list is the VOC, not an opinion.** It is taken from the')
 out.append('vocabulary SD installs, so it says what the account actually gets.')
 out.append('**A verb your account does not have is not refused — the')
-out.append('name is simply not recognized.** Solo has one account, and it has all')
+out.append('name is simply not recognized.** SD Core Solo for Linux has one account, and it has all')
 out.append('%d of them; whether a verb needs `admin` is in the GettingStarted set.' % by_who['ordinary'])
 if by_who['sdsys']:
     sys.exit('REFUSED: %d verbs only in voc_template; Solo has no SDSYS-only verbs' % by_who['sdsys'])

@@ -102,9 +102,9 @@ works.
 **What Enter does (administrator only).** It builds one command - `set.os.access
 sh on`, `set.os.access os off`, `set.net.access on`, `set.ai gate on` and so on -
 shows it in a box with what it will do, and runs it only when you answer Run;
-Cancel is what Enter chooses. **Turning a gate ON asks you to type its name**
-(`sh`, `os`, `net`, `ai`, `xfer` or `jobs`), because every one of them reaches beyond SD, and the
-box says that a gate off as delivered is being turned on and that leaving it off
+Cancel is what Enter chooses. **Turning a gate ON is Run in its box**, the one
+step, with no name typed; every gate (`sh`, `os`, `net`, `ai`, `xfer` or `jobs`) reaches beyond SD, and the
+box says so, says that a gate off as delivered is being turned on and that leaving it off
 is the tighter choice. The verb asks for the administrator itself and writes its
 own audit line (`set.os.access sh on account=sduser`); the page writes only the
 line that says it was started (`tool start app=tool.gates`), and only for the
