@@ -24,7 +24,7 @@ the short form. LS2.0-1 is released together with SD Core for Linux LC2.0-1 and 
 
 ## Sections
 
-ADMIN, TOOLS, REMOVED.
+ADMIN, TCL, TOOLS, REMOVED.
 
 ## ADMIN
 
@@ -34,12 +34,19 @@ ADMIN, TOOLS, REMOVED.
 | `installsdsolo.sh` ssh key | Changed | the installer no longer asks for or takes an ssh public key; `--ssh-key` and a control file's `ssh-public-key-file` naming a key are refused with the command that adds a key afterwards |
 | `installsdsolo.sh` ssh question | Changed | a menu of three choices, asked before the API: no ssh server, local ssh access only, local and remote ssh access; when an ssh server is already installed only the last two are offered and it is never removed; the tightest is the default |
 
+## TCL
+
+| Name | Change | What |
+|---|---|---|
+| `set.job delete` | Changed | stopped a run of the job that was going; now lets it finish, as SD Core does (the timer still goes first) |
+
 ## TOOLS
 
 | Name | Change | What |
 |---|---|---|
 | `!tkconfirm` | Changed | its third argument (the name to type) is ignored and `res` is never `wrong`; a program's seven-argument call is unchanged |
 | `tool.ai`, `tool.backups`, `tool.bulk`, `tool.catalog`, `tool.config`, `tool.dict`, `tool.files`, `tool.gates`, `tool.jobs`, `tool.menus`, `tool.query`, `tool.remote`, `tool.sessions`, `tool.viewers`, `tool.voc` | Changed | the box that showed the command asks nothing more: no name, word or number is typed before it runs |
+| `tool.jobs` D | Changed | deleting a job lets a run already going finish, and the box says so |
 
 ## REMOVED
 

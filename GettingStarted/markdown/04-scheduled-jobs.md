@@ -39,7 +39,7 @@ gave it.
 | `set.job` | lists your jobs, each with its schedule, its command, when it runs next and how its last run ended |
 | `set.job add` *name* *schedule* *command* | makes a job (refused if one of that name exists) |
 | `set.job change` *name* *schedule* *command* | changes one |
-| `set.job delete` *name* | stops and removes one |
+| `set.job delete` *name* | stops and removes one: its timer goes first, so it is not started again; a run already going is let finish |
 | `set.job run` *name* | starts one now, as its timer would |
 | `tool.jobs` | the same on a full-screen page: N, C, D and R; its form has a masked field for the password |
 
