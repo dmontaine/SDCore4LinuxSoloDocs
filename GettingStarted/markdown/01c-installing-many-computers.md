@@ -19,9 +19,9 @@ bash installsdsolo.sh --control-file /media/stick/sd-solo-setup.conf
 | `admin-password=` | the administrator password |
 | `global-password=` | the global password. **Blank or absent means none**: the installer says *The control file gives no global password, so this computer will NOT be managed by an SD Core server* and asks nothing |
 | `api=` | `off`, `local` or `open` (port 4249). Blank takes the default, off; a managed computer needs `open` |
-| `ssh=` | `off`, `local` or `open` (port 4251). Blank takes the default, `local`; a managed computer needs `open`. `off` with `ssh-public-key-file=` is refused |
+| `ssh=` | `off`, `local` or `open` (port 4251). Blank takes the default, `local`; a managed computer needs `open`. No key is needed |
 | `deny-verbs=` | a comma-separated list of commands the user of the computer may not run without the administrator or global password. Only a session signed in with the global password can change the list afterwards, so on a computer with no global password it is fixed until a reinstall. See [Managed mode](15-managed-mode.html) |
-| `ssh-public-key-file=` | a public key whose owner may ssh straight into `sd-solo`, on port 4251 (turns ssh on, `local`). `ssh-match=` is gone: a control file that still names it is warned about and the line is ignored |
+| `ssh-public-key-file=` | **gone**: the installer adds no ssh key. A line that names a key is refused; an empty one is warned about and ignored. Add a key after the install with `bash ~/SDCoreSolo/tools/solo-ssh.sh key-add ~/SDCoreSolo <public key file>` ([ssh access](08-ssh-access.html)). `ssh-match=` is gone too: a control file that still names it is warned about and the line is ignored |
 | `os-access=` | `none`, `sh`, `os` or `both`: which of the shell and OS access to turn on. Blank asks on a terminal and means `none` without one; both are off unless named |
 | `start=` | `menu` or `terminal`: where new sessions start, the home screen or the command prompt. Blank takes the home screen; an upgrade or a reload of kept data keeps what the installation had |
 | `viewer=` | the name of a PDF reader to allow for the `pdf` command (`evince`, `okular`, `zathura`, `atril`, `xreader`, `mupdf`, `qpdfview` or `xpdf`), or `none`. Blank allows none |

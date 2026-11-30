@@ -54,8 +54,8 @@ start, before anything is built.
 ## Keys (optional)
 
 **You do not need a key, and as delivered there is none: ssh signs in by password only.**
-Solo's key file is empty until you put a key in it (the installer puts one in only when you
-give it `--ssh-key` or the answer file names one), and a key signs in only after you add it.
+Solo's key file is empty until you put a key in it: the installer neither asks for a key nor
+takes one, and a key signs in only after you add it with the commands below.
 **Adding a key is a deliberate act with a cost: it is a second way in that your Linux
 password does not control.** Whoever holds the matching private key signs in without the
 password, and changing the password does not take the key away; remove it with `key-remove`.
