@@ -30,6 +30,7 @@ ADMIN, TCL, TOOLS, REMOVED.
 
 | Name | Change | What |
 |---|---|---|
+| `deletesdsolo.sh` keep or delete question | Changed | Enter now keeps your data and configuration, as SD Core's uninstaller and both Windows uninstallers do; an answer that is neither keep nor delete asks again (Enter and any other answer used to stop the uninstall) |
 | `installsdsolo.sh` API question | Changed | a menu of three choices: no API, local API access only, local and remote API access; no API is the default |
 | `installsdsolo.sh` confirmation | Changed | the install's and the upgrade's "Continue?" default to no ([y/N]): Enter cancels and changes nothing |
 | `installsdsolo.sh` ssh key | Changed | the installer no longer asks for or takes an ssh public key; `--ssh-key` and a control file's `ssh-public-key-file` naming a key are refused with the command that adds a key afterwards |
