@@ -282,6 +282,17 @@ delete {dict} file.name all
 
 `@system.return.code` is the **number of records deleted**, or negative on error.
 
+**Deleting a program deletes what was made from it.** In a program file (`bp`,
+a file ending `.bp`, or one with a `.out` file beside it) each source record
+deleted takes with it its compiled program in the `.out` file, every local
+catalog entry in your VOC that names that compiled program, and your private
+catalog entry of its name; each is said as it goes. `all` does the same for
+every record. **A program in the global catalog is deleted only in the
+administrator session**: anywhere else that record is refused before anything
+of it goes (*prog is in the global catalog, so only the administrator can
+delete it; nothing was deleted*); the administrator's delete removes the global
+entry as well.
+
 ```
 cname old.file.name to new.file.name
 cname {dict} file.name old.record.name to new.record.name

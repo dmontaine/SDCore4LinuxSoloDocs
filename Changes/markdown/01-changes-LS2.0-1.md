@@ -20,6 +20,7 @@ the short form. LS2.0-1 is released together with SD Core for Linux LC2.0-1 and 
 | Name | Change | What |
 |---|---|---|
 | A fresh install | Changed | with the defaults taken, has **ssh off and no ssh server package** (an ssh server already installed is kept, with Solo's own listener off) and **no API**; each is one of three choices in the installer |
+| `delete` of a program | Changed | **also deletes its compiled program, its local catalog entries in the VOC and its private catalog entry**, each said; a program in the global catalog is refused outside the administrator session (13052), whose delete removes the global entry too; `all` does the same |
 | The administrator pages' confirm box | Changed | asked you to type a name, a word or a number after Run before a delete, a restore, a logout or opening a door; now **Run in the box is the one step**. Cancel is still the default, so Enter alone never runs anything |
 
 ## Sections
@@ -41,6 +42,7 @@ ADMIN, TCL, TOOLS, REMOVED.
 
 | Name | Change | What |
 |---|---|---|
+| `delete.file` | Changed | refuses `bp`, `bp.out`, `$hold` and `$savedlists` (data and dictionary), by name or through another VOC entry pointing at them, as it refuses `voc` and `$acc`; they go only with an uninstall that deletes your data |
 | `set.job delete` | Changed | stopped a run of the job that was going; now lets it finish, as SD Core does (the timer still goes first) |
 
 ## TOOLS
@@ -49,6 +51,7 @@ ADMIN, TCL, TOOLS, REMOVED.
 |---|---|---|
 | `!tkconfirm` | Changed | its third argument (the name to type) is ignored and `res` is never `wrong`; a program's seven-argument call is unchanged |
 | `tool.ai`, `tool.backups`, `tool.bulk`, `tool.catalog`, `tool.config`, `tool.dict`, `tool.files`, `tool.gates`, `tool.jobs`, `tool.menus`, `tool.query`, `tool.remote`, `tool.sessions`, `tool.viewers`, `tool.voc` | Changed | the box that showed the command asks nothing more: no name, word or number is typed before it runs |
+| `tool.bulk` undo file | Changed | `&bulk.undo&` is closed to other Linux users each time a run or an undo opens it; it was readable by every local user |
 | `tool.jobs` D | Changed | deleting a job lets a run already going finish, and the box says so |
 
 ## REMOVED
