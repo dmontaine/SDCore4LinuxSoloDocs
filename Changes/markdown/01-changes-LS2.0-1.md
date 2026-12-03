@@ -20,6 +20,7 @@ the short form. LS2.0-1 is released together with SD Core for Linux LC2.0-1 and 
 | Name | Change | What |
 |---|---|---|
 | A fresh install | Changed | with the defaults taken, has **ssh off and no ssh server package** (an ssh server already installed is kept, with Solo's own listener off) and **no API**; each is one of three choices in the installer |
+| `remote.api`, `remote.ssh` | Changed | **installed with remote access, `open` lets the port through the firewall and `local` / `off` take it out**, through the remote-access helper, as SD Core's verbs do; installed without, `open` prints the command to type, as before |
 | `delete` of a program | Changed | **also deletes its compiled program, its local catalog entries in the VOC and its private catalog entry**, each said; a program in the global catalog is refused outside the administrator session (13052), whose delete removes the global entry too; `all` does the same |
 | The administrator pages' confirm box | Changed | asked you to type a name, a word or a number after Run before a delete, a restore, a logout or opening a door; now **Run in the box is the one step**. Cancel is still the default, so Enter alone never runs anything |
 
@@ -31,9 +32,11 @@ ADMIN, TCL, TOOLS, REMOVED.
 
 | Name | Change | What |
 |---|---|---|
+| `deletesdsolo.sh` firewall and helper | Changed | runs `sudo` (it used `sudo -n`, which failed silently where a password was wanted), as SD Core's uninstaller does; removes the remote-access helper's sudoers rule (and the helper, when no other Solo uses it) with the data, keeps them with it |
 | `deletesdsolo.sh` keep or delete question | Changed | Enter now keeps your data and configuration, as SD Core's uninstaller and both Windows uninstallers do; an answer that is neither keep nor delete asks again (Enter and any other answer used to stop the uninstall) |
 | `installsdsolo.sh` API question | Changed | a menu of three choices: no API, local API access only, local and remote API access; no API is the default |
 | `installsdsolo.sh` confirmation | Changed | the install's and the upgrade's "Continue?" default to no ([y/N]): Enter cancels and changes nothing |
+| `installsdsolo.sh` remote access | Added | says first that remote access needs `sudo` and asks "Install with remote access?" (Enter: without, and the menus then offer two answers each); with it, root's helper `/usr/local/sbin/sd-solo-fw` and a sudoers rule for you alone, so `remote.api` and `remote.ssh` open and close Solo's two ports as SD Core's verbs do |
 | `installsdsolo.sh` firewall rules | Changed | an open API or ssh port goes into `ufw` (even when it is not turned on) or every active firewalld zone, recorded in `~/SDCoreSolo/fw-zones`; an upgrade or a reload of kept data keeps a zone or address limit you set; the uninstaller removes only the rules it added |
 | `installsdsolo.sh` ssh key | Changed | the installer no longer asks for or takes an ssh public key; `--ssh-key` and a control file's `ssh-public-key-file` naming a key are refused with the command that adds a key afterwards |
 | `installsdsolo.sh` ssh question | Changed | a menu of three choices, asked before the API: no ssh server, local ssh access only, local and remote ssh access; when an ssh server is already installed it is kept and the first choice is no ssh access (Solo's own listener off); the tightest is the default |

@@ -109,6 +109,29 @@ passwords](05-account-types.html).
 
 ### 2. The API and ssh
 
+**Remote access needs `sudo`, and the installer says so first.** Before the
+menus it asks:
+
+```
+Remote access - SD's ssh or its API used from other computers - needs sudo: the install lets the ports through the firewall and adds a
+small helper, with a sudoers rule for you alone, that remote.api and remote.ssh use later to open and close those two ports.
+Without remote access SD is used from this computer only, and nothing of this is added.
+Install with remote access? [y/N]
+```
+
+**Enter installs without remote access**: each menu below then offers its first
+two answers only, and nothing needs `sudo` for it. Answer `y` (you need `sudo`)
+for "local and remote" to be offered. With remote access the installer puts
+root's helper `/usr/local/sbin/sd-solo-fw`, which can only open, close or show
+Solo's two ports (4249 and 4251) in `ufw` or every active firewalld zone, and
+`/etc/sudoers.d/sd-solo-<you>`, which lets you, and nobody else, run it for
+those six commands, checked by `visudo` before it is put in place. **That is a
+standing permission**: `remote.api on` and `remote.ssh on` then open the
+firewall without asking for your password, as SD Core's do. An install
+without remote access removes a rule an earlier install left. An `--api open`
+or `--ssh open` on the command line or in the control file is remote access
+too, and the question is not asked.
+
 **These are your choice with or without a global password.** The installer asks
 SD Core's two menus, ssh first, then the API. On a computer with no ssh server:
 

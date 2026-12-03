@@ -174,7 +174,11 @@ the old `sshd_config.d` block, if you had written one (that needs `sudo`); and t
 installation directory, which holds Solo's own ssh directory — all of it, except
 what `--keep-data` leaves. **The firewall rules for Solo's own ports, 4249 and 4251,
 stay when you keep the data** (you will probably reinstall) **and are removed when you
-delete it**; the script says which. Port 22 and port 4243 are never touched.
+delete it**; the script says which. Port 22 and port 4243 are never touched. So
+do the remote-access helper's sudoers rule (`/etc/sudoers.d/sd-solo-<you>`) and,
+when no other user's Solo uses it, the helper itself (`/usr/local/sbin/sd-solo-fw`):
+kept with the data, removed with it. The uninstaller runs these with `sudo`, as
+SD Core's does, so it may ask for your password.
 
 **`--keep-data` also notes the API and ssh doors as they are** (off, this computer
 only, or open), in `doors.saved`, and keeps the PDF reader allow-list (`viewers`), the
@@ -199,7 +203,7 @@ give reasons; the reason is in the install's output above it. If a step fails wh
 you type it, correct what it reports and type it again.
 
 A firewall rule that could not be added has a red warning of its own, with the
-command for a terminal: Solo never changes the firewall from inside SD. The
+command for a terminal. The
 uninstaller shows the same kind of box at its very end when it could not note the
 API and ssh doors; do those steps after the next install. Nothing is printed when
 everything was put back.

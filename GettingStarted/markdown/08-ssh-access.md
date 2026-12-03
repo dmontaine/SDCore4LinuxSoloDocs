@@ -159,7 +159,7 @@ has turned the `sh` switch on (it is off as delivered) — see
 | | |
 |---|---|
 | **`local`** | the listener is `127.0.0.1:4251`: `ssh -p 4251 localhost` works, nothing else can connect, and no firewall rule is needed |
-| **`open`** | the listener is `0.0.0.0:4251`. **Allow TCP 4251 in the firewall.** The installer adds the rule to `ufw` (active or not), or to every active firewalld zone (a stopped firewalld: its saved settings), when you let it use `sudo`, and records it in `~/SDCoreSolo/fw-zones`; otherwise it tells you. Turned on later with `solo-service.sh ssh <tree> open`, which never uses `sudo`, it prints the command for every zone |
+| **`open`** | the listener is `0.0.0.0:4251`. **Allow TCP 4251 in the firewall.** The installer adds the rule to `ufw` (active or not), or to every active firewalld zone (a stopped firewalld: its saved settings), when you let it use `sudo`, and records it in `~/SDCoreSolo/fw-zones`; otherwise it tells you. Turned on later (`remote.ssh open`, or `solo-service.sh ssh <tree> open`): installed with remote access, it opens the port itself through the helper `/usr/local/sbin/sd-solo-fw`; without, it prints the command for every zone |
 | **Managed** | always `open`: the SD Core for Linux server has to reach port 4251 |
 
 **Every network, and how to close some again.** Solo opens its port on every
@@ -172,9 +172,11 @@ Close one zone, now and after a restart: `sudo firewall-cmd --zone=home
 which has no zones, narrow by address: `sudo ufw delete allow 4251/tcp`, then
 `sudo ufw allow from 192.0.2.0/24 to any port 4251 proto tcp`. Solo keeps your
 choice through an upgrade, and through an uninstall that keeps your data followed
-by a reinstall, and it never removes a rule it did not add. Solo runs no `sudo`
-from inside SD, so to open every network again, type the line that
-`remote.ssh open` prints.
+by a reinstall, and it never removes a rule it did not add. **Installed with
+remote access**, `remote.ssh open` lets the port through itself, in every
+network, through the helper `/usr/local/sbin/sd-solo-fw` (no password asked),
+and `remote.ssh local` and `off` take it out again, as SD Core's verbs do.
+Installed without remote access, `remote.ssh open` prints the line to type.
 
 **The listener is IPv4 only, and "open" covers this computer only.** Connect to
 the computer's IPv4 address. A router's port forward, a cloud provider's

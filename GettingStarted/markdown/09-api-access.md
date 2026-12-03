@@ -111,9 +111,13 @@ Close one zone, now and after a restart: `sudo firewall-cmd --zone=home
 which has no zones, narrow by address: `sudo ufw delete allow 4249/tcp`, then
 `sudo ufw allow from 192.0.2.0/24 to any port 4249 proto tcp`. Solo keeps your
 choice through an upgrade, and through an uninstall that keeps your data followed
-by a reinstall, and it never removes a rule it did not add. Solo runs no `sudo`
-from inside SD, so to open every network again, type the line that
-`remote.api open` prints.
+by a reinstall, and it never removes a rule it did not add. **Installed with
+remote access**, `remote.api open` lets the port through itself, in `ufw` or
+every active firewalld zone, through the helper `/usr/local/sbin/sd-solo-fw`
+(no password asked), and `remote.api local` and `off` take it out again, as SD
+Core's verbs do; what it added is recorded in `~/SDCoreSolo/fw-zones`.
+Installed without remote access, Solo runs no `sudo` from inside SD, and
+`remote.api open` prints the line to type instead.
 
 **The API listens on IPv4 only.** `127.0.0.1` and `0.0.0.0` are IPv4
 addresses, so a client connects to the computer's IPv4 address (or a name
