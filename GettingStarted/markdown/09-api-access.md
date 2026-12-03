@@ -115,6 +115,22 @@ by a reinstall, and it never removes a rule it did not add. Solo runs no `sudo`
 from inside SD, so to open every network again, type the line that
 `remote.api open` prints.
 
+**The API listens on IPv4 only.** `127.0.0.1` and `0.0.0.0` are IPv4
+addresses, so a client connects to the computer's IPv4 address (or a name
+that resolves to one); an IPv6 address is refused before SD sees it.
+
+**"Open" means this computer lets the connection in; it says nothing of the
+networks in between.** Solo looks at its own listener and this computer's
+firewall, nothing else. Away from home or the office, other things can still
+stop the connection, and Solo neither sees nor changes them: a router forwards
+nothing to this computer until a port forward for 4249 (or 4251) is set on it;
+a cloud server has its provider's firewall in front of it, which must allow the
+port as well; and a computer filtered with `nftables` or `iptables` directly,
+without `ufw` or firewalld, needs the port allowed there by you. Test from
+another network before you rely on it. Opening a port to the internet exposes
+your login to everyone who finds it; prefer a VPN, or a rule limited to your
+own addresses as above.
+
 **Linger matters here too.** Without it the socket, like SD, stops when your last
 session ends; see [Running SD](03-running-sd.html).
 

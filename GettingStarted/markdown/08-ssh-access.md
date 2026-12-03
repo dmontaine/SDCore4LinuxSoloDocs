@@ -176,6 +176,12 @@ by a reinstall, and it never removes a rule it did not add. Solo runs no `sudo`
 from inside SD, so to open every network again, type the line that
 `remote.ssh open` prints.
 
+**The listener is IPv4 only, and "open" covers this computer only.** Connect to
+the computer's IPv4 address. A router's port forward, a cloud provider's
+firewall, or `nftables` / `iptables` rules without `ufw` or firewalld can still
+stop the connection; see [the API's page](09-api-access.html#the-port), which
+says the same for port 4249.
+
 **The installer does not open port 22**, and Solo does not use it. A port 22 that was already open when you installed is not Solo's to manage.
 
 **`open` lets anyone who can reach port 4251 try your Linux password.** Solo's ssh checks the password of
