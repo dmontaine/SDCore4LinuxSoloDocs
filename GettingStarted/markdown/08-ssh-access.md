@@ -159,8 +159,22 @@ has turned the `sh` switch on (it is off as delivered) — see
 | | |
 |---|---|
 | **`local`** | the listener is `127.0.0.1:4251`: `ssh -p 4251 localhost` works, nothing else can connect, and no firewall rule is needed |
-| **`open`** | the listener is `0.0.0.0:4251`. **Allow TCP 4251 in the firewall.** The installer adds the rule if `ufw` is active, or firewalld is running, and you let it use `sudo`; otherwise it tells you. Turned on later with `solo-service.sh ssh <tree> open`, which never uses `sudo`, it prints the one command for the firewall that is running |
+| **`open`** | the listener is `0.0.0.0:4251`. **Allow TCP 4251 in the firewall.** The installer adds the rule to `ufw` (active or not), or to every active firewalld zone (a stopped firewalld: its saved settings), when you let it use `sudo`, and records it in `~/SDCoreSolo/fw-zones`; otherwise it tells you. Turned on later with `solo-service.sh ssh <tree> open`, which never uses `sudo`, it prints the command for every zone |
 | **Managed** | always `open`: the SD Core for Linux server has to reach port 4251 |
+
+**Every network, and how to close some again.** Solo opens its port on every
+network, so you reach it whichever network the computer is on.
+
+**Security suggestion: close the port on networks that should not reach it**
+(a guest wifi zone, say). See the zones with `sudo firewall-cmd --get-active-zones`.
+Close one zone, now and after a restart: `sudo firewall-cmd --zone=home
+--remove-port=4251/tcp`, and the same again with `--permanent`. With `ufw`,
+which has no zones, narrow by address: `sudo ufw delete allow 4251/tcp`, then
+`sudo ufw allow from 192.0.2.0/24 to any port 4251 proto tcp`. Solo keeps your
+choice through an upgrade, and through an uninstall that keeps your data followed
+by a reinstall, and it never removes a rule it did not add. Solo runs no `sudo`
+from inside SD, so to open every network again, type the line that
+`remote.ssh open` prints.
 
 **The installer does not open port 22**, and Solo does not use it. A port 22 that was already open when you installed is not Solo's to manage.
 

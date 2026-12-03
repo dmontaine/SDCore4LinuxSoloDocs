@@ -33,6 +33,7 @@ ADMIN, TCL, TOOLS, REMOVED.
 | `deletesdsolo.sh` keep or delete question | Changed | Enter now keeps your data and configuration, as SD Core's uninstaller and both Windows uninstallers do; an answer that is neither keep nor delete asks again (Enter and any other answer used to stop the uninstall) |
 | `installsdsolo.sh` API question | Changed | a menu of three choices: no API, local API access only, local and remote API access; no API is the default |
 | `installsdsolo.sh` confirmation | Changed | the install's and the upgrade's "Continue?" default to no ([y/N]): Enter cancels and changes nothing |
+| `installsdsolo.sh` firewall rules | Changed | an open API or ssh port goes into `ufw` (even when it is not turned on) or every active firewalld zone, recorded in `~/SDCoreSolo/fw-zones`; an upgrade or a reload of kept data keeps a zone or address limit you set; the uninstaller removes only the rules it added |
 | `installsdsolo.sh` ssh key | Changed | the installer no longer asks for or takes an ssh public key; `--ssh-key` and a control file's `ssh-public-key-file` naming a key are refused with the command that adds a key afterwards |
 | `installsdsolo.sh` ssh question | Changed | a menu of three choices, asked before the API: no ssh server, local ssh access only, local and remote ssh access; when an ssh server is already installed it is kept and the first choice is no ssh access (Solo's own listener off); the tightest is the default |
 

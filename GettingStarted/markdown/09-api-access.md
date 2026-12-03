@@ -84,7 +84,7 @@ connected.
 | | |
 |---|---|
 | `local` | listens on `127.0.0.1` — this computer only |
-| `open` | listens on `0.0.0.0` — every address the computer has. A firewall on the computer must allow the port; the installer opens it with `ufw` if `ufw` is running, or with `firewall-cmd` if firewalld is, and says so if it cannot |
+| `open` | listens on `0.0.0.0` — every address the computer has. A firewall on the computer must allow the port; the installer adds it to `ufw` (active or not), or to every active firewalld zone (a stopped firewalld: its saved settings), records it in `~/SDCoreSolo/fw-zones`, and says so if it cannot |
 | `off` | no socket unit |
 
 **To change it afterwards**, use `remote.api` inside SD (below), or run the
@@ -100,6 +100,20 @@ Each of those holds: `open` listens on `0.0.0.0`, `off` leaves nothing
 listening and the unit not active, `local` is `127.0.0.1` again. **An `open` API
 on a computer with a firewall still needs the firewall told**; that part is
 yours.
+
+**Every network, and how to close some again.** Solo opens its port on every
+network, so you reach it whichever network the computer is on.
+
+**Security suggestion: close the port on networks that should not reach it**
+(a guest wifi zone, say). See the zones with `sudo firewall-cmd --get-active-zones`.
+Close one zone, now and after a restart: `sudo firewall-cmd --zone=home
+--remove-port=4249/tcp`, and the same again with `--permanent`. With `ufw`,
+which has no zones, narrow by address: `sudo ufw delete allow 4249/tcp`, then
+`sudo ufw allow from 192.0.2.0/24 to any port 4249 proto tcp`. Solo keeps your
+choice through an upgrade, and through an uninstall that keeps your data followed
+by a reinstall, and it never removes a rule it did not add. Solo runs no `sudo`
+from inside SD, so to open every network again, type the line that
+`remote.api open` prints.
 
 **Linger matters here too.** Without it the socket, like SD, stops when your last
 session ends; see [Running SD](03-running-sd.html).
