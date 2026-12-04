@@ -22,6 +22,7 @@ the short form. LS2.0-1 is released together with SD Core for Linux LC2.0-1 and 
 | A fresh install | Changed | with the defaults taken, has **ssh off and no ssh server package** (an ssh server already installed is kept, with Solo's own listener off) and **no API**; each is one of three choices in the installer |
 | `remote.api`, `remote.ssh` | Changed | **installed with remote access, `open` lets the port through the firewall and `local` / `off` take it out**, through the remote-access helper, as SD Core's verbs do; installed without, `open` prints the command to type, as before |
 | `delete` of a program | Changed | **also deletes its compiled program, its local catalog entries in the VOC and its private catalog entry**, each said; a program in the global catalog is refused outside the administrator session (13052), whose delete removes the global entry too; `all` does the same |
+| `tool.remote` view keys | Changed | **the views take SD Core's keys: 1 doors, 3 servers, 4 connected, 5 TLS** (they were 1 to 4: 3 opened Connected, where in SD Core it opens Servers); 2 and 6 are SD Core's views of other accounts and do nothing here |
 | The administrator pages' confirm box | Changed | asked you to type a name, a word or a number after Run before a delete, a restore, a logout or opening a door; now **Run in the box is the one step**. Cancel is still the default, so Enter alone never runs anything |
 
 ## Sections
