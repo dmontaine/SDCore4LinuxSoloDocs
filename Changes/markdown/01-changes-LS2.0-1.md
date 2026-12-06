@@ -54,6 +54,7 @@ ADMIN, TCL, TOOLS, REMOVED.
 | Name | Change | What |
 |---|---|---|
 | `!tkconfirm` | Changed | its third argument (the name to type) is ignored and `res` is never `wrong`; a program's seven-argument call is unchanged |
+| The debugger's full screen | Changed | no longer stops with "Unassigned variable DBG.THEMED" when a stop is left at once (the IDE running on to the first mark, a WATCH whose condition is not met, a program whose source is not found) |
 | `tool.ai`, `tool.backups`, `tool.bulk`, `tool.catalog`, `tool.config`, `tool.dict`, `tool.files`, `tool.gates`, `tool.jobs`, `tool.menus`, `tool.query`, `tool.remote`, `tool.sessions`, `tool.viewers`, `tool.voc` | Changed | the box that showed the command asks nothing more: no name, word or number is typed before it runs |
 | `tool.bulk` undo file | Changed | `&bulk.undo&` is closed to other Linux users each time a run or an undo opens it; it was readable by every local user |
 | `tool.jobs` D | Changed | deleting a job lets a run already going finish, and the box says so |

@@ -17,6 +17,11 @@ own `write`, `delete` or `clear` of `global.bp.out` and `gcat`:
 The global catalog holds the SD Core server's programs from global.bp.out and is changed only by sync.global.catalog
 ```
 
+**One exception: `delete` of a program in `admin` mode.** Deleting a program's
+source record there also removes its entry in the global catalog, as the
+administrator's delete does in SD Core; outside `admin` mode such a delete is
+refused before anything goes. See `delete` in the User manual.
+
 This matters because the global catalog holds the programs SD runs for
 everybody, `$login` among them. **Replacing one runs your code in every session,
 and deleting one stops everybody signing in.** In the multiuser product `admin`
